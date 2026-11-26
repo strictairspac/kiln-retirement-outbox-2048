@@ -18,3 +18,5 @@ class RunEntry(BaseModel):
     result: dict | None
     failure: str | None
     digest: str | None
+    revoked_at: int | None
+    revoked_by: str | None

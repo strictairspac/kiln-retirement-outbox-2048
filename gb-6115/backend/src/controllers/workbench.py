@@ -23,3 +23,8 @@ def new_run(case_id, data, user):
 def new_review(run_id, data, user):
     with engine.begin() as db:
         return reviews.sign(db, run_id, data, user["username"])
+
+
+def revoke_run(run_id, user):
+    with engine.begin() as db:
+        return runs.revoke(db, run_id, user["username"])
